@@ -1,0 +1,81 @@
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">  
+        <title>cadastro</title>
+        <link rel="stylesheet" href="estilo.css">
+    </head>
+   
+    <body>
+        <center>
+            <h1><b><u>CADASTRO</u></b> </h1>
+            <h2>Venha fazer parte da nossa equipe!!!</h2>
+        </center>
+        <p>Caso tenha gostado da ideia do nosso site e tiver interesse em contribuir com o nosso projeto, 
+            preencha o formulario abaixo =)</p>
+        <h3>Esse cadastro não funciona de verdade, foi feito apenas para testar comandos JavaScript</h3>
+    
+        <form id="meuFormulario">
+            <p>
+                <fieldset>
+                    <legend> DADOS PESSOAIS</legend>
+                    <label>Nome:</label><br>
+                    <input type="text" size="60" maxlength="60" placeholder="Insira o seu nome" required="yes">
+                    <p>
+                    <label>Email:</label>
+                    <input type="text" size="60" maxlength="60" placeholder="Insira o seu Email" required="yes">
+                    <p>
+                    <label>Senha: </label>
+                    <input type="password" value="">
+                    <p>
+                    <label>Selecione a idade:</label>
+                    <input type="number" min="1" max="99">
+                    <p>
+                    <label>Observações:</label><br>
+                    <textarea cols="50" rows="6" placeholder="Digite algo aqui caso tenha alguma a mais para nos dizer"></textarea>
+                    <p>
+                </fieldset>
+            <p>
+                <center>
+                    <input type="submit" value="ENVIAR" class="meu-botao">
+                    <input type="reset" value="LIMPAR"><br>
+                </center>
+        </form>
+        
+        <script>
+            const formulario = document.getElementById('meuFormulario');
+
+            formulario.addEventListener('submit', function(event) {
+                
+                event.preventDefault();
+
+                // Captura os valores dos campos
+                const nome = formulario.querySelector('input[type="text"]').value;
+                const email = formulario.querySelectorAll('input[type="text"]')[1].value;
+                const senha = formulario.querySelector('input[type="password"]').value;
+                const idade = formulario.querySelector('input[type="number"]').value;
+                const observacoes = formulario.querySelector('textarea').value;
+
+                // Exemplo de validação simples
+                if (senha.length < 3) {
+                    alert("A senha deve ter pelo menos 3 caracteres!");
+                    return; 
+                }
+
+                // Simulação de envio (Aqui enviaria para uma API/Servidor)
+                console.log("Dados capturados:", {
+                    nome,
+                    email,
+                    idade,
+                    observacoes
+                });
+
+                alert(`Obrigado, ${nome}! Seu cadastro foi enviado com sucesso. 
+Em breve entraremos em contato com mais informações =)`);
+
+                alert('Isso é apenas uma simulação')
+                
+                formulario.reset();
+            });
+        </script>
+    </body>
+</html>
